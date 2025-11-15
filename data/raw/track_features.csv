@@ -1,0 +1,25 @@
+track_slug,track_name,length_km,num_turns,fastest_lap_2024_sec,avg_speed_kmh,top_speed_kmh,longest_straight_m,full_throttle_pct,num_drs_zones,gear_changes_per_lap,heavy_braking_zones,elevation_change_m,circuit_type,direction,downforce_level,tire_degradation,brake_wear,fuel_consumption,track_evolution,overtaking_difficulty,weather_variability,pit_lane_time_loss,year_added
+bahrain,Bahrain International Circuit,5.412,15,92.864,209.61,329.2,1090,73,3,48,4,18.1,Permanent,Clockwise,3,High,High,High,High,3,0,23.5,2004
+saudi_arabia,Jeddah Corniche Circuit,6.174,27,90.787,244.54,339.4,822,79,3,48,3,20.0,Street,Anti-clockwise,2,Medium,Medium,Medium,High,5,0,20.0,2021
+australia,Albert Park Circuit,5.278,14,80.476,236.21,321.4,1100,64,4,46,3,7.9,Street,Clockwise,3,Medium,Medium,Medium,High,4,3,20.2,1996
+japan,Suzuka International Racing Course,5.807,18,93.303,224.23,321.0,1000,68,1,42,2,40.4,Permanent,Clockwise,4,High,Low,Medium,Low,6,7,24.0,1987
+china,Shanghai International Circuit,5.451,16,98.429,199.3,336.5,1170,70,2,56,3,11.8,Permanent,Clockwise,4,Medium,High,High,Medium,4,6,21.5,2004
+miami,Miami International Autodrome,5.412,19,90.484,215.31,337.5,1280,75,3,46,3,7.8,Street,Anti-clockwise,3,Medium,Medium,Medium,High,3,4,21.0,2022
+imola,Autodromo Enzo e Dino Ferrari,4.909,19,76.536,230.95,307.7,800,74,1,52,2,34.1,Permanent,Anti-clockwise,4,Low,Medium,Low,Medium,8,7,25.0,1980
+monaco,Circuit de Monaco,3.337,19,74.165,162.0,292.0,510,52,1,48,1,41.5,Street,Clockwise,5,Low,Low,Low,High,10,2,20.0,1950
+canada,Circuit Gilles Villeneuve,4.361,14,75.858,206.59,335.7,1060,69,3,52,4,12.0,Street,Clockwise,3,Medium,High,High,High,5,8,19.5,1978
+spain,Circuit de Barcelona-Catalunya,4.657,14,81.829,204.09,328.6,1047,70,2,50,3,26.6,Permanent,Clockwise,4,High,Medium,Medium,Low,7,3,22.5,1991
+austria,Red Bull Ring,4.318,10,67.657,229.21,320.1,930,72,3,48,2,68.3,Permanent,Clockwise,2,Medium,High,Medium,Low,3,8,21.2,1970
+silverstone,Silverstone Circuit,5.891,18,89.261,236.63,323.7,1034,72,2,48,2,11.2,Permanent,Clockwise,4,High,Low,Medium,Low,4,9,22.8,1950
+hungary,Hungaroring,4.381,14,80.525,195.84,314.9,788,74,2,52,2,21.0,Permanent,Clockwise,5,Medium,Medium,Medium,Medium,9,4,23.0,1986
+spa,Circuit de Spa-Francorchamps,7.004,19,107.375,233.0,325.2,2015,77,2,42,2,102.2,Permanent,Clockwise,2,Medium,Low,High,Low,2,9,22.0,1950
+netherlands,Circuit Zandvoort,4.259,14,73.667,207.28,314.8,678,70,2,54,2,8.9,Permanent,Clockwise,4,Medium,Medium,Medium,Medium,7,7,20.8,1952
+monza,Autodromo Nazionale Monza,5.793,11,84.346,247.37,356.4,1120,80,2,44,4,13.0,Permanent,Clockwise,1,Low,Medium,Medium,Low,3,4,23.0,1950
+azerbaijan,Baku City Circuit,6.003,20,105.469,204.7,354.1,2100,80,2,44,3,27.8,Street,Anti-clockwise,2,Low,High,High,High,2,1,22.4,2016
+singapore,Marina Bay Street Circuit,4.94,19,100.412,177.08,323.2,832,73,3,70,3,21.0,Street,Anti-clockwise,5,High,Medium,High,High,9,2,25.5,2008
+usa,Circuit of the Americas,5.513,20,96.335,205.95,337.5,1090,65,2,56,3,41.0,Permanent,Anti-clockwise,4,High,High,Medium,Medium,3,5,21.8,2012
+mexico,Autódromo Hermanos Rodríguez,4.304,17,78.378,197.46,350.3,1200,68,2,44,3,3.5,Permanent,Clockwise,2,Low,High,High,Low,4,3,21.0,1963
+brazil,Autódromo José Carlos Pace,4.309,15,73.483,211.53,330.1,850,79,2,46,3,43.0,Permanent,Anti-clockwise,3,Medium,Medium,Medium,Medium,3,8,22.0,1973
+lasvegas,Las Vegas Strip Circuit,6.201,17,97.473,228.61,350.7,1900,82,2,48,3,20.0,Street,Anti-clockwise,1,Low,Medium,Medium,High,2,1,20.5,2023
+qatar,Losail International Circuit,5.419,16,85.34,228.0,334.8,1068,77,2,54,3,14.8,Permanent,Clockwise,3,High,High,Medium,High,3,0,21.7,2021
+abudhabi,Yas Marina Circuit,5.281,16,86.877,218.42,329.2,1145,65,2,52,5,10.7,Permanent,Anti-clockwise,4,Medium,High,Medium,Medium,6,0,22.1,2009
