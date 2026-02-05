@@ -1,3 +1,26 @@
+# F1 25 Setup Optimization Project
+
+## 🎯 Project Goal
+The primary goal of this project is to identify optimal F1 25 setups for each track and explain *why* they are effective. We aim to achieve this by:
+1.  **Analyzing Characteristics:** Examining the features of the fastest setups in relation to specific track characteristics (e.g., downforce requirements, straight lengths).
+2.  **Input Differentiation:** Distinguishing between different driving inputs (Wheel vs. Controller) to determine if they require distinct setup philosophies or if data can be combined.
+3.  **Quantifying Impact:** Measuring the sensitivity of lap times to individual setup parameters (e.g., "What is the cost of +1 rear wing click?").
+
+## 🚀 Current Progress
+- **Data Collection:**
+  - Scraper implemented (`src/data_collection/scraper.py`) to gather setup data.
+  - Track features defined (`src/data_collection/track_features.py`).
+- **Data Engineering:**
+  - Cleaning and preprocessing pipelines established (`src/data_collection/cleaning.py`, `data_engineering.ipynb`).
+- **Analysis:**
+  - **Dimensionality Reduction:** PCA and t-SNE techniques implemented (`src/analysis/dimension_reduction.py`) to visualize setup clusters.
+  - **Input Comparison:** Initial analysis (`src/analysis/wheel_vs_controller.py`, `analysis/controler_vs_wheel.ipynb`) to check if Wheel and Controller datasets should be filtered separately or combined.
+  - **Best Setups:** Exploratory analysis on identifying "Best Setups" initiated (`analysis/find_the best_setup.ipynb`).
+
+---
+
+## 🛠 Technical Approach & Methodology
+
 ### 1. Technique: Dimensionality Reduction (PCA / t-SNE)
 
 #### 🏁 **The F1 Question:** "Finding the Setup Philosophy"
@@ -44,7 +67,7 @@
 1. **Normalize Lap Time:** You must do this  *per track* . Create a `delta_to_median` column:
    **Python**
 
-   ```
+   ```python
    df['delta_to_median'] = df['lap_time_sec'] - df.groupby('track_slug')['lap_time_sec'].transform('median')
    ```
 2. **Fit a Model (per track):** Fit a simple **Linear Regression** or, better, a **Random Forest Regressor** for  *each track* .
@@ -67,29 +90,9 @@ This is the most advanced concept: the  **Pareto Frontier** .
 4. **The Payoff:** Your analysis can identify the  *set of optimal trade-offs* , not just one "best" setup. This is the definition of a "performance window."
 
 
-
-
-
-This is a fantastic data science project. You have a clear objective and a rich dataset. Here is a formal plan to structure your analysis.
-
-This plan is divided into three parts:
-
-1. **Data Preparation:** The essential cleaning and merging steps.
-2. **Exploratory Data Analysis (EDA):** Answering "What setups are fast?"
-3. **Modeling:** Answering "Why are those setups fast?"
-
 ---
 
-
-
-
-
-
-
-
-
-
-### 1. Data Preparation & Merging
+### 4. Data Preparation & Merging
 
 Before any analysis, you must create a single, clean "master DataFrame."
 
@@ -101,7 +104,7 @@ Before any analysis, you must create a single, clean "master DataFrame."
    * Create a helper function:
      **Python**
 
-     ```
+     ```python
      def convert_time_to_seconds(time_str):
          if pd.isna(time_str):
              return None
@@ -119,7 +122,7 @@ Before any analysis, you must create a single, clean "master DataFrame."
    * Join your two datasets on the `track_slug` key.
      **Python**
 
-     ```
+     ```python
      # Assuming your track features file has 'track_slug'
      master_df = pd.merge(setups_df, tracks_df, on='track_slug')
      ```
@@ -127,7 +130,7 @@ Before any analysis, you must create a single, clean "master DataFrame."
 
 ---
 
-### 2. Exploratory Data Analysis (EDA): "What setups are fast?"
+### 5. Exploratory Data Analysis (EDA): "What setups are fast?"
 
 Your goal here is to compare the characteristics of *fast* setups vs. *slow* setups,  **grouped by each track** .
 
@@ -138,14 +141,14 @@ A "fast" lap at Monaco is different from a "fast" lap at Monza. You must normali
 1. **Find the 10th Percentile (P10) Time for Each Track:**
    **Python**
 
-   ```
+   ```python
    # Find the P10 (top 10%) lap time for each track
    fast_lap_cutoff = master_df.groupby('track_slug')['lap_time_sec'].transform(lambda x: x.quantile(0.10))
    ```
 2. **Create a Target Column:**
    **Python**
 
-   ```
+   ```python
    master_df['is_fast_setup'] = master_df['lap_time_sec'] <= fast_lap_cutoff
    ```
 
@@ -163,7 +166,7 @@ Now you can directly compare the `True` vs. `False` groups.
    * This is the most direct answer. For each track, what is the correlation between lap time and setup parameters?
    * **Python**
 
-     ```
+     ```python
      # Filter for a single track
      df_spa = master_df[master_df['track_slug'] == 'spa']
 
@@ -180,7 +183,7 @@ Now you can directly compare the `True` vs. `False` groups.
 
 ---
 
-### 3. Modeling: "Why do these setups work?"
+### 6. Modeling: "Why do these setups work?"
 
 Your goal is to find the relationship:  **Track Features (X) -> Optimal Setup (y)** .
 
@@ -194,7 +197,7 @@ You have 24 tracks. You need one "target" setup for each. The best target is the
 2. **Aggregate by Track:**
    **Python**
 
-   ```
+   ```python
    # Get the average "fast" setup for each track
    # This also keeps the track features (like downforce_level)
    model_df = df_fast_setups.groupby('track_slug').mean(numeric_only=True)
@@ -214,7 +217,7 @@ You will build one model for each setup component you want to predict.
 * **Features (X):** The track characteristics.
   **Python**
 
-  ```
+  ```python
   feature_cols = ['downforce_level', 'longest_straight_m', 'num_turns', 
                   'avg_speed_kmh', 'heavy_braking_zones', 'circuit_type']
   X = model_df[feature_cols]
@@ -222,7 +225,7 @@ You will build one model for each setup component you want to predict.
 * **Target (y):** The optimal setup choice.
   **Python**
 
-  ```
+  ```python
   y = model_df['rear_wing']
   ```
 
@@ -231,7 +234,7 @@ You will build one model for each setup component you want to predict.
 * You must **One-Hot Encode** your categorical features (like `circuit_type`).
   **Python**
 
-  ```
+  ```python
   X = pd.get_dummies(X, columns=['circuit_type'], drop_first=True)
   ```
 
@@ -244,7 +247,7 @@ You will build one model for each setup component you want to predict.
 1. **Train the Model:**
    **Python**
 
-   ```
+   ```python
    from sklearn.ensemble import RandomForestRegressor
 
    model_rw = RandomForestRegressor(random_state=42)
@@ -253,7 +256,7 @@ You will build one model for each setup component you want to predict.
 2. **Get Feature Importances:**
    **Python**
 
-   ```
+   ```python
    importances = pd.Series(model_rw.feature_importances_, index=X.columns)
    print(importances.sort_values(ascending=False))
    ```
